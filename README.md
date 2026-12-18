@@ -1,7 +1,7 @@
 # Python Step One
 
-• Procedural: Like a recipe—ingredients (data) sit on the counter, and steps (chop(), bake()) run in order.
-• OOP: Like kitchen appliances—an Oven holds its own temperature state and exposes methods like oven.preheat()
+#### Procedural: Like a recipe—ingredients (data) sit on the counter, and steps (chop(), bake()) run in order.
+#### OOP: Like kitchen appliances—an Oven holds its own temperature state and exposes methods like oven.preheat()
 
 
 The main difference between procedural and object-oriented programming (OOP) is how they organize code: procedural programming splits work into step-by-step functions that act on separate data, while OOP bundles data and behavior together into reusable objects.
