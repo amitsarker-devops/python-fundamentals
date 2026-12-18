@@ -1,4 +1,4 @@
-# **Problem-Solving Mindset and Programming (Beginner-Friendly Notes)**
+# **Problem-Solving Mindset and Programming**
 
 ## **1. Think Before Writing Code**
 
