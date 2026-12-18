@@ -1,11 +1,104 @@
 # **Python Loops and Functions**
 
-## **1. Understanding the&#x20;**`while`**&#x20;Loop**
+Now consider another problem.
+
+Suppose we have a class of 60 students, and we need to:
+
+1. Take the age of each student as input.
+2. Validate each student's age.
+3. Reject invalid ages.
+
+The age must be between 0 and 150.
+
+### **Without Loops**
+
+We could write separate code for every student.
+
+```python
+age1 = int(input("Enter age of student 1: "))
+
+if age1 < 0 or age1 > 150:
+    print("Invalid age for student 1")
+
+
+age2 = int(input("Enter age of student 2: "))
+
+if age2 < 0 or age2 > 150:
+    print("Invalid age for student 2")
+
+
+age3 = int(input("Enter age of student 3: "))
+
+if age3 < 0 or age3 > 150:
+    print("Invalid age for student 3")
+```
+
+We would have to repeat this logic 60 times.
+
+This creates several problems:
+
+- Too many lines of code.
+- Repeated logic.
+- Difficult maintenance.
+- If a condition changes, we must update it everywhere.
+- Greater chances of mistakes.
+
+Imagine doing this for 600, 6,000, or even 60,000 students!
+
+Clearly, this is not an efficient way to write programs.
+
+### **The Solution: Loops**
+
+We need a mechanism that allows us to execute the same block of code repeatedly without writing it again and again.
+
+This mechanism is called a **loop**.
+
+You may have heard of:
+
+- `for` loop
+- `while` loop
+
+Loops help us execute a block of code a specified number of times or while a particular condition remains true.
+
+### **Understanding the Problem**
+
+Suppose we have 60 students with roll numbers from 1 to 60.
+
+We need to:
+
+1. Start with student number 1.
+2. Ask for their age.
+3. Validate their age.
+4. Move to student number 2.
+5. Repeat the same process.
+6. Continue until we reach student number 60.
+
+The validation logic remains the same. Only the student number and input change.
+
+**Our first observations about loops:**
+
+- We need to execute the same logic repeatedly.
+- The logic must run for a specified number of times (60 in this example).
+- We must process students sequentially, starting from the first student and moving to the 60th student.
+- We should avoid writing the same code repeatedly.
+
+This is exactly the problem that loops are designed to solve.
+
+---
+
+## **1. With Loops**
 
 Suppose we want to execute the same statement five times. We can use a counter variable to control how many times the loop runs.
 
-```
-count = 1while count <= 5:    print("Value of count:", count)    count += 1print("Value outside the loop:", count)
+```python
+count = 1
+
+while count <= 5:
+    print("Value of count:", count)
+    count += 1
+
+print("Value outside the loop:", count)
+
 ```
 
 **Output:**
@@ -36,8 +129,14 @@ We can change the condition from 5 to 60 to execute the same logic 60 times. Onl
 
 We don't always have to increase the counter by 1.
 
-```
-count = 1while count <= 10:    print(count)    count += 2print("Outside the loop:", count)
+```python
+count = 1
+
+while count <= 10:
+    print(count)
+    count += 2
+
+print("Outside the loop:", count)
 ```
 
 **Output:**
@@ -55,8 +154,14 @@ Here, the counter increases by 2 each time.
 
 We can also multiply the counter:
 
-```
-count = 1while count <= 10:    print(count)    count *= 2print("Outside the loop:", count)
+```python
+count = 1
+
+while count <= 10:
+    print(count)
+    count *= 2
+
+print("Outside the loop:", count)
 ```
 
 **Output:**
@@ -75,8 +180,11 @@ The loop follows whatever update operation we apply to the counter.
 
 What happens if we don't increase or change the counter?
 
-```
-count = 1while count <= 10:    print(count)
+```python
+count = 1
+
+while count <= 10:
+    print(count)
 ```
 
 The condition will always remain true because `count` never changes.
@@ -87,14 +195,24 @@ An infinite loop can consume CPU and memory resources and may cause a program to
 
 **Important:** Always make sure your loop has a proper stopping condition or an exit mechanism.
 
-## **4. Using&#x20;**`while True`
+## **4. Using** `while True`
 
 Sometimes, we don't know how many times a loop needs to execute. For example, we may want to keep asking the user for input until they decide to quit.
 
 For this situation, we can use `while True`.
 
-```
-while True:    user_input = input("Enter a number or type 'quit' to stop: ")    if user_input == "quit":        break    number = int(user_input)    print("Square:", number ** 2)print("Bye!")
+```python
+while True:
+    user_input = input("Enter a number or type 'quit' to stop: ")
+
+    if user_input == "quit":
+        break
+
+    number = int(user_input)
+    print("Square:", number ** 2)
+
+print("Bye!")
+
 ```
 
 **Example:**
@@ -112,17 +230,27 @@ Bye!
 
 We check for `"quit"` before converting the input into an integer. Otherwise, converting `"quit"` into an integer would cause an error.
 
-## **5. Understanding&#x20;**`break`
+## **5. Understanding**`break`
 
 The `break` statement immediately terminates the loop in which it appears.
 
-```
-count = 1while count <= 10:    print(count)    if count == 5:        break    count += 1print("Loop finished")
+```python
+count = 1
+
+while count <= 10:
+    print(count)
+
+    if count == 5:
+        break
+
+    count += 1
+
+print("Loop finished")
 ```
 
 When `count` becomes 5, `break` terminates the loop immediately.
 
-**Where is&#x20;**`break`**&#x20;useful?**
+**Where is **`break`**useful?**
 
 Imagine searching through 100,000 student records to find a student with roll number 45.
 
@@ -130,12 +258,16 @@ Once you find that student, there is no need to continue checking the remaining 
 
 This saves unnecessary processing time and resources.
 
-## **6. Understanding&#x20;**`continue`
+## **6. Understanding**`continue`
 
 The `continue` statement skips the remaining statements in the current iteration and moves to the next iteration.
 
-```
-for i in range(1, 6):    if i == 3:        continue    print(i)
+```python
+for i in range(1, 6):
+    if i == 3:
+        continue
+
+    print(i)
 ```
 
 **Output:**
@@ -164,7 +296,9 @@ For example, if a loop runs five times, it has five iterations.
 
 Use `continue` carefully. If you skip the logic responsible for stopping a loop, you may accidentally create an infinite loop.
 
-## **7. Introduction to the&#x20;**`for`**&#x20;Loop**
+---
+
+## **7. Introduction to the**`for`**Loop**
 
 Python provides another type of loop called the `for` loop.
 
@@ -172,7 +306,7 @@ It is particularly useful when we know how many times we want to execute somethi
 
 To understand it, first learn the `range()` function.
 
-### **Understanding&#x20;**`range()`
+### **Understanding**`range()`
 
 The `range()` function can take three values:
 
@@ -186,8 +320,9 @@ range(start, stop, step)
 
 Example:
 
-```
-for i in range(1, 5, 1):    print(i)
+```python
+for i in range(1, 5, 1):
+    print(i)
 ```
 
 **Output:**
@@ -205,26 +340,34 @@ The `stop` value is exclusive.
 
 If we omit the step, Python automatically uses 1.
 
-```
-for i in range(1, 5):    print(i)
+```python
+for i in range(1, 5):    
+    print(i)
 ```
 
 This produces the same output.
 
-### **Comparing&#x20;**`while`**&#x20;and&#x20;**`for`
+---
+
+### **Comparing**`while`**and;**`for`
 
 The same task can be performed using either loop.
 
-**Using&#x20;**`while`**:**
+**Using**`while`**:**
 
-```
-j = 1while j <= 5:    print(j)    j += 1
+```python
+j = 1
+
+while j <= 5:
+    print(j)
+    j += 1
 ```
 
-**Using&#x20;**`for`**:**
+**Using**`for`**:**
 
-```
-for i in range(1, 6):    print(i)
+```python
+for i in range(1, 6):
+    print(i)
 ```
 
 Both produce:
@@ -243,8 +386,9 @@ The `for` loop automatically handles the iteration, so we don't need to manually
 
 We can use different step values.
 
-```
-for i in range(1, 10, 2):    print(i)
+```python
+for i in range(1, 10, 2):
+    print(i)
 ```
 
 **Output:**
@@ -265,8 +409,9 @@ Remember that the ending value is not included.
 
 We can also use a negative step to move backwards.
 
-```
-for i in range(10, 0, -1):    print(i)
+```python
+for i in range(10, 0, -1):
+    print(i)
 ```
 
 **Output:**
@@ -286,8 +431,9 @@ for i in range(10, 0, -1):    print(i)
 
 We can also skip values while moving backwards:
 
-```
-for i in range(10, 0, -2):    print(i)
+```python
+for i in range(10, 0, -2):
+    print(i)
 ```
 
 **Output:**
@@ -306,10 +452,14 @@ The `range()` function allows us to move forward or backward using different ste
 
 These statements work with both `while` and `for` loops.
 
-**Using&#x20;**`break`**:**
+**Using**`break`**:**
 
-```
-for i in range(10, 0, -2):    print(i)    if i == 6:        break
+```python
+for i in range(10, 0, -2):
+    print(i)
+
+    if i == 6:
+        break
 ```
 
 **Output:**
@@ -322,10 +472,14 @@ for i in range(10, 0, -2):    print(i)    if i == 6:        break
 
 The loop terminates when `i` becomes 6.
 
-**Using&#x20;**`continue`**:**
+**Using**`continue`**:**
 
-```
-for i in range(10, 0, -2):    if i == 6:        continue    print(i)
+```python
+for i in range(10, 0, -2):
+    if i == 6:
+        continue
+
+    print(i)
 ```
 
 **Output:**
@@ -339,12 +493,13 @@ for i in range(10, 0, -2):    if i == 6:        continue    print(i)
 
 The iteration where `i` is 6 is skipped, but the remaining iterations continue.
 
-## **11.&#x20;**`for`**&#x20;Loop with Strings**
+## **11.**`for`**Loop with Strings**
 
 A `for` loop can iterate over a string, not just numbers.
 
-```
-for char in "TAB47":    print(char)
+```python
+for char in "TAB47":
+    print(char)
 ```
 
 **Output:**
@@ -361,8 +516,9 @@ Python processes each character individually.
 
 We can also use the loop to access characters by their positions.
 
-```
-for i in range(5):    print(i)
+```python
+for i in range(5):    
+    print(i)
 ```
 
 **Output:**
@@ -379,7 +535,7 @@ Python uses zero-based indexing, so the first position is 0.
 
 This concept will become useful when working with strings, lists, and arrays.
 
-## **12. Solving the Student Age Validation Problem Using a&#x20;**`for`**&#x20;Loop**
+## **12. Solving the Student Age Validation Problem Using a**`for`**Loop**
 
 Previously, we wanted to collect and validate the ages of 60 students.
 
@@ -387,8 +543,14 @@ Without loops, we would have to write separate input and validation statements f
 
 With a `for` loop, we can solve the problem using just a few lines.
 
-```
-for i in range(1, 61):    age = int(input(f"Enter the age of student {i}: "))    if age <= 0 or age > 150:        print(f"Invalid age for student {i}")    else:        print(f"Valid age for student {i}")
+```python
+for i in range(1, 61):
+    age = int(input(f"Enter the age of student {i}: "))
+
+    if age <= 0 or age > 150:
+        print(f"Invalid age for student {i}")
+    else:
+        print(f"Valid age for student {i}")
 ```
 
 Here:
@@ -454,14 +616,18 @@ Practice using nested loops to generate the pattern.
 
 These exercises will help strengthen your understanding of loops and problem-solving.
 
+---
+
 ## **14. Nested Loops**
 
 We can write one loop inside another loop. This is called **nested looping**.
 
 Example:
 
-```
-for i in range(1, 5):    for j in range(1, 4):        print(f"i = {i}, j = {j}")
+```python
+for i in range(1, 5):
+    for j in range(1, 4):
+        print(f"i = {i}, j = {j}")
 ```
 
 The outer loop runs four times:
@@ -477,8 +643,9 @@ For every iteration of the outer loop, the inner loop runs three times:
 ```
 
 Therefore, the total number of executions is:
-
-\\[ 4 \times 3 = 12 \\]
+\[
+4 \times 3 = 12
+\]
 
 **Output:**
 
@@ -502,8 +669,11 @@ i = 4, j = 3
 
 We can also use three nested loops.
 
-```
-for i in range(1, 5):    for j in range(1, 4):        for k in range(1, 3):            print(i, j, k)
+```python
+for i in range(1, 5):
+    for j in range(1, 4):
+        for k in range(1, 3):
+            print(i, j, k)
 ```
 
 The total number of executions becomes:
@@ -541,8 +711,29 @@ Suppose we have written the same validation logic several times for:
 
 Example:
 
-```
-marks = int(input("Enter marks: "))if marks < 0 or marks > 100:    print("Invalid marks")else:    print("Valid marks")age = int(input("Enter age: "))if age <= 0 or age > 120:    print("Invalid age")else:    print("Valid age")temperature = int(input("Enter temperature: "))if temperature < -50 or temperature > 60:    print("Invalid temperature")else:    print("Valid temperature")
+```python
+marks = int(input("Enter marks: "))
+
+if marks < 0 or marks > 100:
+    print("Invalid marks")
+else:
+    print("Valid marks")
+
+
+age = int(input("Enter age: "))
+
+if age <= 0 or age > 120:
+    print("Invalid age")
+else:
+    print("Valid age")
+
+
+temperature = int(input("Enter temperature: "))
+
+if temperature < -50 or temperature > 60:
+    print("Invalid temperature")
+else:
+    print("Valid temperature")
 ```
 
 Notice that the same validation structure is repeated.
@@ -559,14 +750,17 @@ We use the `def` keyword to define a function.
 
 Syntax:
 
-```
-def function_name():    # Function body
+```python
+def function_name():
+    # Function body
 ```
 
 Example:
 
-```
-def greet():    print("Hello")    print("Welcome to TAB47")
+```python
+def greet():
+    print("Hello")
+    print("Welcome to TAB47")
 ```
 
 Here:
@@ -585,8 +779,13 @@ Defining a function does not execute its code.
 
 To execute it, we must call or invoke the function.
 
-```
-def greet():    print("Hello")    print("Welcome to TAB47")greet()
+```python
+def greet():
+    print("Hello")
+    print("Welcome to TAB47")
+
+
+greet()
 ```
 
 **Output:**
@@ -598,8 +797,15 @@ Welcome to TAB47
 
 We can call the same function multiple times.
 
-```
-def greet():    print("Hello")    print("Welcome to TAB47")greet()greet()greet()
+```python
+def greet():
+    print("Hello")
+    print("Welcome to TAB47")
+
+
+greet()
+greet()
+greet()
 ```
 
 The same logic executes three times.
