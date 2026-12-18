@@ -479,6 +479,14 @@ The line starting with `#` is a comment.
 
 It is written for humans, not for Python to execute.
 
+**Multiline Comments in Python:** Python doesn't have a dedicated multiline comment syntax. Use `#` at the beginning of each line.
+
+```
+# This is a comment# This is another comment# This is also a comment
+```
+
+**Note:** Triple quotes (`''' '''` or `""" """`) create multiline strings, not actual comments. They are commonly used for docstrings.
+
 ### **Why Do We Use Comments?**
 
 - To explain what a particular line of code does.
