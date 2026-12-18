@@ -1,4 +1,4 @@
-#Python Step One
+# Python Step One
 
 • Procedural: Like a recipe—ingredients (data) sit on the counter, and steps (chop(), bake()) run in order.
 • OOP: Like kitchen appliances—an Oven holds its own temperature state and exposes methods like oven.preheat()
