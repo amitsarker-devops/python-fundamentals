@@ -204,12 +204,56 @@ If a function uses a variable that is not defined locally, it can access the glo
 
 ```python
 surname = "Paliwal"
-    def greet(name):    
-        print(f"Hello {surname}")
+def greet(name):    
+    print(f"Hello {surname}")
 greet("Rajat")
 ```
 
+Output:
+
+```
+Hello Paliwal
+```
+
 **Best practice:** Pass required values through parameters instead of depending unnecessarily on global variables. This makes functions easier to understand, test, and maintain.
+
+```python
+#Global
+name = "Prakash"
+
+def greet(name):
+    #local
+    print(f"The value of passed parameter name is : {name}" )
+    print(f"Hello {name}")
+    print(f"{name},welcome to Tab47")
+
+greet("Rajat")
+```
+
+### Variable Scope & The LEGB Rule
+
+* **Global scope (`name = "Prakash"`):** Defined outside all functions, this variable exists across the entire file and remains untouched at `"Prakash"`.
+* **Local scope (`def greet(name):`):** Function parameters automatically act as local variables that exist only while the function runs.
+* **Name shadowing:** Because Python searches Local scope before Global scope, `greet("Rajat")` temporarily shadows the global `name` with its own local parameter (`"Rajat"`).
+* **Memory isolation:** Once `greet()` finishes executing, the local `name` disappears, while the global `name` still points to `"Prakash"`.
+
+#### The LEGB Lookup Order
+**LEGB** stands for **Local, Enclosing, Global, and Built-in**—the exact order Python searches from innermost to outermost to resolve a variable name:
+
+* **L — Local:** Variables created inside the current function (including its parameters).
+* **E — Enclosing:** Variables in outer functions when you have nested functions (one function inside another).
+* **G — Global:** Variables defined at the top level of the script or module.
+* **B — Built-in:** Names that Python reserves and pre-loads automatically (like `print`, `len`, `int`, or `id`).
+
+```python
+name = "Prakash"  # Global (G)
+
+def greet(name):  # Local (L) parameter shadows global 'name'
+    print(f"Hello {name}")
+
+greet("Rajat")    # Prints: Hello Rajat (stops at Local scope)
+print(name)       # Prints: Prakash (Global scope remains unchanged)
+```
 
 ## **7. Passing Multiple Parameters**
 
@@ -342,7 +386,7 @@ Output:
 
 Default parameters are useful when a value is optional or has a commonly used default.
 
-## **12. Using&#x20;**`*args`**&#x20;for Multiple Arguments**
+## **12. Using**`*args`**for Multiple Arguments**
 
 Sometimes we do not know how many arguments will be passed to a function.
 
@@ -383,42 +427,3 @@ Keep these points in mind:
 5. Follow the principle of **Single Responsibility**: each function should have one clear responsibility.
 6. Avoid unnecessary dependence on global variables.
 7. Use `return` when you need to reuse a function's result.
-
-## **14. Introduction to Data Structures**
-
-So far, we have learned the basic Python concepts:
-
-- `print()`
-- Variables and data types
-- Input and type conversion
-- Operators and expressions
-- Conditional statements
-- Loops
-- Functions
-
-These concepts help us write Python programs.
-
-However, real-world applications work with large amounts of data. For example, an application may store thousands or millions of people's information.
-
-We need ways to organize and manage that data efficiently.
-
-This is where **Data Structures** come in.
-
-Some examples include:
-
-- Arrays and lists
-- Linked lists
-- Stacks and queues
-- Trees
-- Graphs
-
-Data structures help us organize data and solve problems more effectively.
-
-The next topics will focus on understanding how data structures work, how data is stored, and how different values can be connected.
-
-After that, the course will move towards:
-
-1. Error handling
-2. File management
-3. Object-Oriented Programming (OOP)
-4. Advanced Python concepts

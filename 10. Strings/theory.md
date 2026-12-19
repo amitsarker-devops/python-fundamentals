@@ -1,6 +1,46 @@
 # Python Strings and Introduction to Lists
 
-## First Data Structure Problem: Separating String Data
+## **Introduction to Data Structures**
+
+So far, we have learned the basic Python concepts:
+
+- `print()`
+- Variables and data types
+- Input and type conversion
+- Operators and expressions
+- Conditional statements
+- Loops
+- Functions
+
+These concepts help us write Python programs.
+
+However, real-world applications work with large amounts of data. For example, an application may store thousands or millions of people's information.
+
+We need ways to organize and manage that data efficiently.
+
+This is where **Data Structures** come in.
+
+Some examples include:
+
+- Arrays and lists
+- Linked lists
+- Stacks and queues
+- Trees
+- Graphs
+
+Data structures help us organize data and solve problems more effectively.
+
+The next topics will focus on understanding how data structures work, how data is stored, and how different values can be connected.
+
+After that, the course will move towards:
+
+1. Error handling
+2. File management
+3. Object-Oriented Programming (OOP)
+4. Advanced Python concepts
+
+
+## **First Data Structure Problem: Separating String Data**
 
 Let's start with a simple example.
 
