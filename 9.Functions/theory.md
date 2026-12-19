@@ -1,11 +1,141 @@
 # **Python Functions, Parameters, Return Values, and Data Structures**
 
-## **1. Creating and Calling a Function**
+## **1. Introduction to Functions**
+
+Now that we understand variables, input, conditions, and loops, let's look at another important Python concept: **functions**.
+
+Suppose we have written the same validation logic several times for:
+
+- Marks
+- Age
+- Temperature
+
+Example:
+
+```python
+marks = int(input("Enter marks: "))
+
+if marks < 0 or marks > 100:
+    print("Invalid marks")
+else:
+    print("Valid marks")
+
+
+age = int(input("Enter age: "))
+
+if age <= 0 or age > 120:
+    print("Invalid age")
+else:
+    print("Valid age")
+
+
+temperature = int(input("Enter temperature: "))
+
+if temperature < -50 or temperature > 60:
+    print("Invalid temperature")
+else:
+    print("Valid temperature")
+```
+
+Notice that the same validation structure is repeated.
+
+Only the variable names and validation limits change.
+
+This creates **code redundancy**.
+
+Python provides functions to help us organize reusable logic.
+
+## **2. Creating a Function**
+
+We use the `def` keyword to define a function.
+
+Syntax:
+
+```python
+def function_name():
+    # Function body
+```
+
+Example:
+
+```python
+def greet():
+    print("Hello")
+    print("Welcome to TAB47")
+```
+
+Here:
+
+- `def` defines a function.
+- `greet` is the function name.
+- Parentheses `()` are used after the function name.
+- The colon `:` indicates the beginning of the function body.
+- Indented statements belong to the function body.
+
+This is called a **function definition**.
+
+## **3. Calling a Function**
+
+Defining a function does not execute its code.
+
+To execute it, we must call or invoke the function.
+
+```python
+def greet():
+    print("Hello")
+    print("Welcome to TAB47")
+
+
+greet()
+```
+
+**Output:**
+
+```
+Hello
+Welcome to TAB47
+```
+
+We can call the same function multiple times.
+
+```python
+def greet():
+    print("Hello")
+    print("Welcome to TAB47")
+
+
+greet()
+greet()
+greet()
+```
+
+The same logic executes three times.
+
+We don't need to write the same statements repeatedly.
+
+### **Why Do We Use Functions?**
+
+Functions allow us to:
+
+- Write reusable code.
+- Avoid unnecessary repetition.
+- Organize code into smaller sections.
+- Centralize business logic.
+- Make programs easier to maintain.
+
+The main idea is simple:
+
+**Write the logic once inside a function and execute it whenever needed by calling that function.**
+
+
+## **4. Creating and Calling a Function**
 
 A function is a reusable block of code.
 
-```
-def greet():    print("Hello!")    print("Welcome to Python!")
+```python
+def greet():    
+    print("Hello!")    
+    print("Welcome to Python!")
 ```
 
 - `def` is used to define a function.
@@ -18,35 +148,48 @@ greet()
 
 **Important:** Defining a function does not execute it. You must call it.
 
-## **2. Passing Parameters to Functions**
+## **5. Passing Parameters to Functions**
 
 Parameters allow us to pass different values to the same function instead of repeating code.
 
-```
-def greet(name):    print(f"Hello {name}")    print(f"{name}, welcome to Batch 47!")greet("Rajat")greet("Amit")greet("Priya")
+```python
+def greet(name):    
+    print(f"Hello {name}")    
+    print(f"{name}, welcome to Batch 47!")
+
+greet("Rajat")
+greet("Amit")
+greet("Priya")
 ```
 
 Output:
 
 ```
 Hello Rajat
+Rajat, welcome to Batch 47!
 Hello Amit
+Amit, welcome to Batch 47!
 Hello Priya
+Priya, welcome to Batch 47!
 ```
 
 - `name` is a parameter.
 - `"Rajat"`, `"Amit"`, and `"Priya"` are arguments.
 - The passed value is assigned to the parameter during the function call.
 
-## **3. Local and Global Variables**
+## **6. Local and Global Variables**
 
 Variables can be accessed depending on their scope.
 
 - **Global variable:** Defined outside a function.
 - **Local variable:** Defined inside a function or passed as a parameter.
 
-```
-name = "Prakash"def greet(name):    print(name)greet("Rajat")
+```python
+name = "Prakash"
+def greet(name):    
+    print(name)
+
+greet("Rajat")
 ```
 
 Output:
@@ -59,23 +202,29 @@ The function uses its local parameter `name`, not the global variable.
 
 If a function uses a variable that is not defined locally, it can access the global variable.
 
-```
-surname = "Paliwal"def greet(name):    print(f"Hello {surname}")greet("Rajat")
+```python
+surname = "Paliwal"
+    def greet(name):    
+        print(f"Hello {surname}")
+greet("Rajat")
 ```
 
 **Best practice:** Pass required values through parameters instead of depending unnecessarily on global variables. This makes functions easier to understand, test, and maintain.
 
-## **4. Passing Multiple Parameters**
+## **7. Passing Multiple Parameters**
 
 A function can accept multiple parameters.
 
-```
-def greet(name, surname):    print(f"Hello {name} {surname}")    print(f"Welcome to Batch 47!")greet("Rajat", "Paliwal")
+```python
+def greet(name, surname):    
+    print(f"Hello {name} {surname}")    
+    print(f"Welcome to Batch 47!")
+greet("Rajat", "Paliwal")
 ```
 
 You can pass three, four, or more parameters when needed. However, avoid passing too many parameters because the function becomes difficult to understand.
 
-## **5. Modular Code and Separation of Concerns**
+## **8. Modular Code and Separation of Concerns**
 
 Functions help us divide a large program into smaller, manageable parts.
 
@@ -96,7 +245,7 @@ Benefits:
 - Easier debugging and maintenance.
 - Easier collaboration when multiple developers work on the same project.
 
-## **6. Understanding&#x20;**`return`**&#x20;vs&#x20;**`print`
+## **9. Understanding**`return` **and** `print`
 
 These two are different.
 
@@ -105,8 +254,11 @@ These two are different.
 
 Example:
 
-```
-def add_two_numbers(a, b):    return a + bresult = add_two_numbers(4, 6)print(result)
+```python
+def add_two_numbers(a, b):    
+    return a + b
+result = add_two_numbers(4, 6)
+print(result)
 ```
 
 Output:
@@ -117,8 +269,13 @@ Output:
 
 We can also pass the returned value directly to another function.
 
-```
-def add_two_numbers(a, b):    return a + bdef calculate_square(number):    return number * numberresult = calculate_square(add_two_numbers(4, 6))print(result)
+```python
+def add_two_numbers(a, b):    
+    return a + b
+def calculate_square(number):    
+    return number * number
+result = calculate_square(add_two_numbers(4, 6))
+print(result)
 ```
 
 Output:
@@ -137,30 +294,40 @@ Here is what happens:
 
 A function can return integers, floats, strings, booleans, and other data types.
 
-## **7. Using Functions for Validation**
+## **10. Using Functions for Validation**
 
 Instead of writing separate validation logic for marks, age, and temperature, we can create one reusable function.
 
-```
-def validator(domain, value, min_value, max_value):    if value < min_value or value > max_value:        print(f"Invalid {domain}")    else:        print(f"Valid {domain}")
+```python
+def validator(domain, value, min_value, max_value):    
+    if value < min_value or value > max_value:        
+        print(f"Invalid {domain}")    
+    else:        
+        print(f"Valid {domain}")
 ```
 
 Now call the same function with different values:
 
-```
-validator("marks", 12, 0, 100)validator("age", 99, 0, 120)validator("temperature", -5, 0, 50)
+```python
+validator("marks", 12, 0, 100)
+validator("age", 99, 0, 120)
+validator("temperature", -5, 0, 50)
 ```
 
 The same function handles all three cases.
 
 **Main advantage:** If the validation logic changes, we only need to update one function.
 
-## **8. Default Parameter Values**
+## **11. Default Parameter Values**
 
 Python allows us to assign default values to parameters.
 
-```
-def power(base, exp=2):    return base ** expprint(power(5))print(power(5, 3))
+```python
+def power(base, exp=2):    
+    return base ** exp
+
+print(power(5))
+print(power(5, 3))
 ```
 
 Output:
@@ -175,14 +342,20 @@ Output:
 
 Default parameters are useful when a value is optional or has a commonly used default.
 
-## **9. Using&#x20;**`*args`**&#x20;for Multiple Arguments**
+## **12. Using&#x20;**`*args`**&#x20;for Multiple Arguments**
 
 Sometimes we do not know how many arguments will be passed to a function.
 
 Python provides `*args` for this purpose.
 
-```
-def total(*numbers):    result = 0    for num in numbers:        result += num    return resultprint(total(1, 2, 3, 4, 5))print(total(4, 5, 92))
+```python
+def total(*numbers):    
+    result = 0    
+    for num in numbers:        
+        result += num    
+        return result
+print(total(1, 2, 3, 4, 5))
+print(total(4, 5, 92))
 ```
 
 Output:
@@ -199,7 +372,7 @@ Output:
 
 `*args` is useful when a function needs to accept a variable number of positional arguments.
 
-## **10. Good Practices for Writing Functions**
+## **13. Good Practices for Writing Functions**
 
 Keep these points in mind:
 
@@ -211,7 +384,7 @@ Keep these points in mind:
 6. Avoid unnecessary dependence on global variables.
 7. Use `return` when you need to reuse a function's result.
 
-## **11. Introduction to Data Structures**
+## **14. Introduction to Data Structures**
 
 So far, we have learned the basic Python concepts:
 
@@ -249,40 +422,3 @@ After that, the course will move towards:
 2. File management
 3. Object-Oriented Programming (OOP)
 4. Advanced Python concepts
-
-## **12. First Data Structure Problem: Separating String Data**
-
-Let's start with a simple example.
-
-Suppose we have this string:
-
-```
-line = "Rajat Paliwal,rajat@gmail.com,Pune"
-```
-
-We want to separate it into three variables:
-
-```
-name = "Rajat Paliwal"email = "rajat@gmail.com"city = "Pune"
-```
-
-One possible starting point is to loop through each character:
-
-```
-for character in line:    print(character)
-```
-
-We can observe that commas separate the three pieces of information.
-
-However, simply checking for commas is not enough. We also need to identify whether a comma is the first or second one and store the correct part.
-
-We could try using:
-
-- A comma counter.
-- Temporary variables.
-- String accumulation.
-- Conditional statements.
-
-But this approach becomes complicated, especially when more fields are added.
-
-**The goal is to find a simpler and more efficient way to separate the data stored in a string.**
