@@ -1,3 +1,4 @@
+# Dictionaries in Python
 student = {
     "name": "Alice",
     "age": 20,
@@ -14,7 +15,7 @@ student["minor"] = "Mathematics"  # adding a new key-value pair
 print(student)  # Output: {'name': 'Alice', 'age': 21, 'major': 'Computer Science', 'minor': 'Mathematics'}
 
 
-
+# Nested dictionaries example
 students = {
     "Alice": {"age": 20, "major": "Computer Science"},
     "Bob": {"age": 22, "major": "Mathematics"},
@@ -42,3 +43,6 @@ del students["Charlie"]  # Charlie graduated!
 for student, info in students.items():
     print(f"{student}: Age {info['age']}, Major {info['major']}")
 
+# get() method to safely access values - fails gracefully if the key doesn't exist
+print(students.get("Alice", "Student not found"))  # Output: {'age': 21, 'major': 'Computer Science'}
+print(students.get("Charlie", "Student not found"))  # Output: Student not found
