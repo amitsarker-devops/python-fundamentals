@@ -46,3 +46,39 @@ for student, info in students.items():
 # get() method to safely access values - fails gracefully if the key doesn't exist
 print(students.get("Alice", "Student not found"))  # Output: {'age': 21, 'major': 'Computer Science'}
 print(students.get("Charlie", "Student not found"))  # Output: Student not found
+
+
+
+# Sets in Python
+# Creating a set
+fruits = {"apple", "banana", "cherry"}
+print(fruits)  # Output: {'banana', 'cherry', 'apple'}
+
+# Adding an element to the set
+fruits.add("orange")
+print(fruits)  # Output: {'banana', 'cherry', 'apple', 'orange'}
+
+# Removing an element from the set
+fruits.remove("banana")
+print(fruits)  # Output: {'cherry', 'apple', 'orange'}  
+
+# Set operations
+set_a = {1, 2, 3, 4}
+set_b = {3, 4, 5, 6}    
+
+# Union of two sets
+union_set = set_a.union(set_b) # |
+print(union_set)  # Output: {1, 2, 3, 4, 5, 6}  
+
+# Intersection of two sets
+intersection_set = set_a.intersection(set_b)  # &
+print(intersection_set)  # Output: {3, 4}
+
+# Difference of two sets
+difference_set = set_a.difference(set_b)  # -
+print(difference_set)  # Output: {1, 2} 
+
+# Symmetric difference of two sets
+symmetric_difference_set = set_a.symmetric_difference(set_b)  # ^
+print(symmetric_difference_set)  # Output: {1, 2, 5, 6}
+

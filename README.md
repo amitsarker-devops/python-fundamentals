@@ -15,3 +15,6 @@ The main difference between procedural and object-oriented programming (OOP) is 
 | **Reuse & extension** | Function calls; adding new types/features can ripple across code | Inheritance, polymorphism, and overloading |
 | **Best fit** | Scripts, utilities, small-to-medium programs, embedded systems | Large, evolving apps with lots of state and team maintenance |
 | **Common examples** | C, Fortran, Pascal, COBOL | Java, C++, C#, Python (multi-paradigm) |
+
+
+**Code, break, debug, and repeat.**
