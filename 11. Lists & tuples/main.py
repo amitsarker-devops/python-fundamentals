@@ -44,6 +44,37 @@ print(names)  # Output: ['Alice', 'Grace', 'David', 'Frank']
 print(marks)  #output: [85, 82, 92, 95]
 
 
+#find highest and lowest marks
+highest_mark = max(marks)
+lowest_mark = min(marks)
+print(f"The highest mark is {highest_mark}.")  # Output: The highest mark is 95.
+print(f"The lowest mark is {lowest_mark}.")  # Output: The lowest mark is 82.
+
+highest_mark = 0
+for mark in marks:
+    if mark > highest_mark:
+        highest_mark = mark
+print(f"The highest mark is {highest_mark}.")  # Output: The highest mark is 95.
+
+#average marks
+average_mark = sum(marks) / len(marks)
+print(f"The average mark is {average_mark:.2f}.")  # Output: The average mark is 88.50.
+
+
+cls_students = [
+    [["Amit", "Mishra"], 92, 1],
+    [["Priya", "Sangwan"], 85, 2],
+    [["Rahul", "Singh"], 67, 3]
+]
+
+print(cls_students[2][0][0])
+
+
+coordinates = (10, 20)
+print(coordinates[0])  # Output: 10
+print(coordinates[1])  # Output: 20
+
+coordinates[0] = 30  # This will raise an error because tuples are immutable
 
 
 
