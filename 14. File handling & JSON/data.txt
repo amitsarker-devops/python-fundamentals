@@ -1,0 +1,7 @@
+Hello, this is a sample text file.
+It contains multiple lines of text.
+File handling in Python is straightforward.
+This is a new line added to the file.
+Appending data to the file is easy.
+Make sure to use the correct mode when opening the file.
+Always close the file after writing to it.
